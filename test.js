@@ -1,6 +1,13 @@
 // Run with: node test.js
+// The deadline engine lives inside index.html (in <script id="engine">), so the app is one file.
+// This loads that exact code, so the tests always check what the page runs.
 const assert = require('assert');
-const DC = require('./deadlines.js');
+const fs = require('fs');
+const html = fs.readFileSync(require('path').join(__dirname, 'index.html'), 'utf8');
+const engine = html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
+const mod = { exports: {} };
+new Function('module', engine)(mod);
+const DC = mod.exports;
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
 const day = s => DC.iso(s);

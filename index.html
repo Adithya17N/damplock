@@ -171,8 +171,8 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const c = cur(), d = t.dataset;
   if (d.go) go(d.go);
   else if (d.open) go('case', d.open);
-  else if (d.create) { const n = {id: String(Date.now()), type: document.querySelector('[name=type]:checked').value, reportedAt: $('#n-when').value, title: $('#n-title').value.trim() || 'My home', address: $('#n-addr').value.trim(), landlord: $('#n-ll').value.trim(), log: []};
-    if (!n.reportedAt) { $('#n-when').focus(); return; } cases.push(n); save(); go('case', n.id); }
+  else if (d.create !== undefined) { const n = {id: String(Date.now()), type: document.querySelector('[name=type]:checked').value, reportedAt: $('#n-when').value, title: $('#n-title').value.trim() || 'My home', address: $('#n-addr').value.trim(), landlord: $('#n-ll').value.trim(), log: []};
+    if (!n.reportedAt) n.reportedAt = DC.localInput(new Date()); cases.push(n); save(); go('case', n.id); }
   else if (d.example !== undefined) { const day = 864e5, at = n => DC.localInput(new Date(Date.now() - n * day)), n = {id: String(Date.now()), type:'damp', title:'Example: bedroom mould', address:'12 Sample Road, London', landlord:'Sample Housing Association', desc:'Black mould across the bedroom ceiling and window. My daughter has been coughing at night.', reportedAt: at(21), log:[{at: at(21), note:'Phoned the repairs line and was told someone would call back.'},{at: at(14), note:'Emailed again with photos. No reply.'}]};
     cases.push(n); save(); go('case', n.id); }
   else if (d.import !== undefined) $('#imp').click();
